@@ -1,5 +1,23 @@
 {
-  "botName": "Insta Goat Bot",
+  "botName": "ZYNX Insta Bot",
   "prefix": "!",
-  "adminIDs": ["YOUR_INSTAGRAM_USER_ID_HERE"]
+  "adminIDs": ["YOUR_INSTAGRAM_USER_ID"],
+  "system": {
+    "maintenanceMode": false, 
+    "autoRestart": true,
+    "logEvents": true
+  },
+  "database": {
+    "enabled": false, 
+    "type": "sqlite",
+    "host": "localhost",
+    "user": "root",
+    "password": "",
+    "database": "insta_bot_db"
+  },
+  "options": {
+    "antiSpam": true,
+    "maxMessagesPerMinute": 5,
+    "allowOnlyAdmins": false
+  }
 }
