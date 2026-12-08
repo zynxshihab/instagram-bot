@@ -3,44 +3,74 @@ const path = require('path');
 const config = require('../config.json');
 
 const commands = new Map();
+const events = new Map();
 
-// কমান্ড লোডার ফাংশন
-function loadCommands() {
-    const commandFiles = fs.readdirSync(path.join(__dirname, '../commands')).filter(file => file.endsWith('.js'));
-    for (const file of commandFiles) {
-        const command = require(`../commands/${file}`);
-        commands.set(command.config.name, command);
-        console.log(`✅ Loaded command: ${command.config.name}`);
+function loadModules() {
+    // ১. scripts/cmd থেকে কমান্ড লোড করা
+    const cmdPath = path.join(__dirname, '../scripts/cmd');
+    if (fs.existsSync(cmdPath)) {
+        const cmdFiles = fs.readdirSync(cmdPath).filter(file => file.endsWith('.js'));
+        for (const file of cmdFiles) {
+            const command = require(`${cmdPath}/${file}`);
+            commands.set(command.config.name, command);
+            console.log(`✅ Loaded Command: ${command.config.name}`);
+        }
+    }
+
+    // ২. scripts/event থেকে ইভেন্ট লোড করা
+    const evtPath = path.join(__dirname, '../scripts/event');
+    if (fs.existsSync(evtPath)) {
+        const evtFiles = fs.readdirSync(evtPath).filter(file => file.endsWith('.js'));
+        for (const file of evtFiles) {
+            const event = require(`${evtPath}/${file}`);
+            events.set(event.config.name, event);
+            console.log(`✅ Loaded Event: ${event.config.name}`);
+        }
     }
 }
 
-// মেসেজ প্রসেস করার ফাংশন
-async function handleMessage(ig, message, threadId, senderId) {
-    const text = message.text;
-    if (!text || !text.startsWith(config.prefix)) return;
+async function handleMessage(api, event) {
+    const { body, threadID, senderID } = event;
+    const isAdmin = config.adminIDs.includes(senderID.toString());
 
-    const args = text.slice(config.prefix.length).trim().split(/ +/);
+    // ১. ইভেন্টগুলো রান করা
+    for (const [name, evt] of events) {
+        if (evt.onChat) {
+            try {
+                await evt.onChat({ api, event, isAdmin });
+            } catch (e) {
+                console.error(`Error in event ${name}:`, e);
+            }
+        }
+        if (evt.onEvent && event.type === evt.config.eventType) {
+            try {
+                await evt.onEvent({ api, event, isAdmin });
+            } catch (e) {
+                console.error(`Error in event ${name}:`, e);
+            }
+        }
+    }
+
+    // ২. কমান্ড প্রসেস করা
+    if (!body || !body.startsWith(config.prefix)) return;
+
+    const args = body.slice(config.prefix.length).trim().split(/ +/);
     const commandName = args.shift().toLowerCase();
 
     if (!commands.has(commandName)) return;
-
     const command = commands.get(commandName);
 
-    // Goat Bot-এর মতো ইভেন্ট অবজেক্ট তৈরি
-    const event = {
-        body: text,
-        threadID: threadId,
-        senderID: senderId,
-        args: args,
-        isAdmin: config.adminIDs.includes(senderId.toString())
-    };
+    // অ্যাডমিন চেক
+    if (command.config.role === 1 && !isAdmin) {
+        return api.sendMessage("⛔ You don't have permission to use this command.", threadID);
+    }
 
-    // কমান্ড এক্সিকিউট করা
     try {
-        await command.onStart({ ig, event, message });
+        await command.onStart({ api, event, args, isAdmin });
     } catch (error) {
-        console.error(`❌ Error executing command ${commandName}:`, error);
+        console.error(`❌ Error in command ${commandName}:`, error);
+        api.sendMessage("❌ An error occurred while executing the command.", threadID);
     }
 }
 
-module.exports = { loadCommands, handleMessage };
+module.exports = { loadModules, handleMessage };
