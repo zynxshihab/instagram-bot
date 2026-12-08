@@ -3,17 +3,15 @@
   "prefix": "!",
   "adminIDs": ["YOUR_INSTAGRAM_USER_ID"],
   "system": {
-    "maintenanceMode": false, 
+    "maintenanceMode": false,
     "autoRestart": true,
     "logEvents": true
   },
   "database": {
-    "enabled": false, 
+    "enabled": true, 
     "type": "sqlite",
-    "host": "localhost",
-    "user": "root",
-    "password": "",
-    "database": "insta_bot_db"
+    "sqlitePath": "./database/db.sqlite",
+    "mongoURI": "mongodb://127.0.0.1:27017/insta_bot_db"
   },
   "options": {
     "antiSpam": true,
