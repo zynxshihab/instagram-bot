@@ -1,3 +1,4 @@
-# Python cache
+cookies.json
+session.json
+.env
 __pycache__/
-*.pyc
