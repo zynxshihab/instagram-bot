@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "zynx-ica": "^1.0.0",
+    "hypermqtt": "^1.0.0",
     "axios": "^1.6.7",
     "mongoose": "^8.1.1",
     "sequelize": "^6.37.1",
