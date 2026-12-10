@@ -1,5 +1,5 @@
 // bot/login.js
-const { IgApiClient } = require('instagram-private-api');
+const { IgApiClient } = require('zynx-ica'); // ✅ instagram-private-api থেকে পরিবর্তন করা হলো
 
 // ==========================================
 // 🚀 MADE BY ZYNX - INSTAGRAM LOGIN MODULE 🚀
@@ -25,6 +25,11 @@ const zynxBanner = `
 async function loginInstagram(username, credential, type = 'session') {
     // বড় করে ZYNX লেখাটি কনসোলে দেখাবে
     console.log(zynxBanner);
+
+    // চেক করা হচ্ছে ইউজারনেম এবং ক্রেডেনশিয়াল দেওয়া হয়েছে কি না
+    if (!username || !credential) {
+        throw new Error("❌ Username and credential are required to login!");
+    }
 
     const ig = new IgApiClient();
     ig.state.generateDevice(username);

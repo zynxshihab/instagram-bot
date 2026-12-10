@@ -39,7 +39,7 @@
 ## 📁 Directory Structure
 
 ```text
-instagram-goat-bot/
+zynx-ica/
 ├── config.json             # Bot settings (Prefix, Admin, DB config)
 ├── account.txt             # Your Instagram Session ID
 ├── index.js                # Main entry point
@@ -50,7 +50,7 @@ instagram-goat-bot/
 ├── bot/                    # Core Bot Logic
 │   ├── api.js              # sendMessage, getCurrentUserID
 │   ├── handlerEvents.js    # Command & Event dispatcher
-│   ├── listen.js           # Message listener (Polling)
+│   ├── listen.js           # Real-time MQTT listener
 │   └── login.js            # Login system
 └── scripts/                # YOUR BOT MODULES
     ├── cmd/                # Command files (e.g., ping.js)
@@ -123,8 +123,6 @@ module.exports = {
     }
 };
 ⚠️ Disclaimer
-This bot uses an Unofficial Instagram API. Using this on your main account can result in a temporary block, challenge, or permanent ban. Use it at your own risk. The author (ZYNX) is not responsible for any account bans.
+This bot uses an Unofficial Instagram API (via zynx-ica). Using this on your main account can result in a temporary block, challenge, or permanent ban. Use it at your own risk. The author (ZYNX) is not responsible for any account bans.
 
-<div align="center">
-👨‍💻 Author: ZYNX
-<p align="center"> <a href="https://github.com/zynxshihab"> <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /> </a> </p><!-- Animated Footer --><img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=120&section=footer&text=Happy%20Coding!&fontSize=30&fontAlignY=80" /></div> ```
+<div align="center"> <h3>👨‍💻 Author: ZYNX</h3> <p align="center"> <a href="https://github.com/zynxshihab"> <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /> </a> </p> <!-- Animated Footer --> <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=120&section=footer&text=Happy%20Coding!&fontSize=30&fontAlignY=80" /> </div> ```
