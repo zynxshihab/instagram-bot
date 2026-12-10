@@ -1,0 +1,6 @@
+node_modules/
+cookies.json
+session.json
+account.txt
+.env
+database/db.sqlite
