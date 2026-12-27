@@ -14,7 +14,7 @@ module.exports = {
   config: {
     name: "autodl",
     version: "1.0.0",
-    author: "YourName",
+    author: "Zynx",
     countDown: 0,
     role: 0,
     shortDescription: "Auto-download video links as voice",
