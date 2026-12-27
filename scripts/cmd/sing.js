@@ -12,7 +12,7 @@ module.exports = {
   config: {
     name: "sing",
     version: "1.0.0",
-    author: "YourName",
+    author: "Zynx",
     countDown: 10,
     role: 0,
     shortDescription: "Send a song as a voice message from YouTube",
